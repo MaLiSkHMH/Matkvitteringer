@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Matkvitteringer">
+  <meta name="description" content="Skann og lagre matkvitteringer på telefonen.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="apple-touch-icon" href="ikon-180.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/tesseract.min.js"></script>
+  <script defer src="parser.js"></script>
+  <script defer src="app.js"></script>
+  <title>Mine matkvitteringer</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="Mine-matkvitteringer.html" aria-label="Mine matkvitteringer, hjem">
+        <img class="brand-icon" src="logo.svg" alt="">
+        <span>Mine matkvitteringer</span>
+      </a>
+      <span class="privacy"><span aria-hidden="true">●</span> Lagres på enheten</span>
+    </header>
+
+    <section id="overview">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">DIN HANDELSOVERSIKT</span>
+          <h1>Ta vare på<br><em>hver handel.</em></h1>
+          <p>Samle matkvitteringene dine på ett sted. Ta et bilde, kontroller detaljene og lagre.</p>
+          <label class="button button-primary scan-button" for="photo"><span aria-hidden="true">＋</span> Skann kvittering</label>
+          <input id="photo" class="visually-hidden" type="file" accept="image/*" capture="environment">
+          <button id="manual-button" class="text-button" type="button">eller registrer manuelt</button>
+        </div>
+        <div class="illustration" aria-hidden="true">
+          <div class="receipt-art">
+            <div class="art-logo">✳</div>
+            <div class="art-title">DIN KVITTERING</div>
+            <div class="art-rule"></div>
+            <div class="art-row"><span>Dagligvarer</span><span>••••</span></div>
+            <div class="art-row"><span>Frukt & grønt</span><span>••••</span></div>
+            <div class="art-row"><span>Noe godt</span><span>••••</span></div>
+            <div class="art-rule"></div>
+            <div class="art-row art-total"><span>Takk for handelen!</span><span>♥</span></div>
+          </div>
+          <span class="art-sparkle">✳</span>
+          <span class="art-circle"></span>
+        </div>
+      </div>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+      <div id="error" class="error" role="alert" hidden></div>
+
+      <section class="collection" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">SAMLET PÅ ETT STED</span>
+            <h2 id="collection-title">Dine kvitteringer</h2>
+          </div>
+          <span id="receipt-count" class="count">0 kvitteringer</span>
+        </div>
+        <div id="empty" class="empty">
+          <div class="empty-icon" aria-hidden="true">▤</div>
+          <h3>Her var det tomt enn så lenge</h3>
+          <p>Skann din første kvittering for å få oversikt over handlene dine.</p>
+        </div>
+        <div id="receipt-list" class="receipt-list"></div>
+      </section>
+      <footer>Bildet behandles på enheten din. Kontroller alltid resultatet før du lagrer.</footer>
+    </section>
+
+    <section id="editor" class="editor" hidden aria-labelledby="editor-title">
+      <button id="cancel" class="back-button" type="button">← Tilbake til oversikten</button>
+      <div class="editor-heading">
+        <span class="eyebrow">NESTEN FERDIG</span>
+        <h1 id="editor-title">Kontroller kvitteringen</h1>
+        <p>Gjenkjenningen kan gjøre feil. Sjekk og rett opplysningene før du lagrer.</p>
+      </div>
+      <form id="receipt-form">
+        <div class="card">
+          <h2>Om handelen</h2>
+          <div class="field-grid">
+            <label class="field field-wide">Butikk <span class="required">*</span>
+              <input name="shop" required maxlength="160" placeholder="For eksempel MENY">
+            </label>
+            <label class="field">Dato
+              <input name="date" type="date">
+            </label>
+            <label class="field">Klokkeslett
+              <input name="time" type="time">
+            </label>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-heading">
+            <div><h2>Varer</h2><p>Pris er samlet pris for hele varelinjen.</p></div>
+            <button type="button" class="button button-small" id="add-item">＋ Legg til</button>
+          </div>
+          <div id="items"></div>
+          <p id="no-items" class="hint">Ingen varer ennå. Legg til varer manuelt om nødvendig.</p>
+        </div>
+        <details class="raw-text">
+          <summary>Vis gjenkjent tekst</summary>
+          <pre id="recognized-text"></pre>
+        </details>
+        <div id="form-error" class="error" role="alert" hidden></div>
+        <div class="actions">
+          <button class="button button-primary" type="submit">Lagre kvittering <span aria-hidden="true">→</span></button>
+          <button class="button button-secondary" type="button" id="cancel-bottom">Avbryt</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

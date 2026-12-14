@@ -1,0 +1,11 @@
+{
+  "name": "kvitteringer-nettapp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lokal tekstgjenkjenning for kvitteringer",
+  "dependencies": {
+    "@tesseract.js-data/nor": "1.0.0",
+    "tesseract.js": "5.1.1",
+    "tesseract.js-core": "5.1.1"
+  }
+}
