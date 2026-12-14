@@ -12,8 +12,8 @@
   <link rel="apple-touch-icon" href="ikon-180.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="vendor/tesseract.min.js"></script>
-  <script defer src="parser.js"></script>
-  <script defer src="app.js"></script>
+  <script defer src="parser.js?v=6"></script>
+  <script defer src="app.js?v=4"></script>
   <title>Mine matkvitteringer</title>
 </head>
 <body>
@@ -31,9 +31,11 @@
         <div>
           <span class="eyebrow">DIN HANDELSOVERSIKT</span>
           <h1>Ta vare på<br><em>hver handel.</em></h1>
-          <p>Samle matkvitteringene dine på ett sted. Ta et bilde, kontroller detaljene og lagre.</p>
+          <p>Samle matkvitteringene dine på ett sted. Ta et bilde eller velg en skannet kvittering fra Filer.</p>
           <label class="button button-primary scan-button" for="photo"><span aria-hidden="true">＋</span> Skann kvittering</label>
           <input id="photo" class="visually-hidden" type="file" accept="image/*" capture="environment">
+          <label class="button button-secondary file-button" for="receipt-file">Velg PDF eller bilde</label>
+          <input id="receipt-file" class="visually-hidden" type="file" accept="application/pdf,.pdf,image/*">
           <button id="manual-button" class="text-button" type="button">eller registrer manuelt</button>
         </div>
         <div class="illustration" aria-hidden="true">
@@ -70,7 +72,7 @@
         </div>
         <div id="receipt-list" class="receipt-list"></div>
       </section>
-      <footer>Bildet behandles på enheten din. Kontroller alltid resultatet før du lagrer.</footer>
+      <footer>Filen behandles på enheten din. Kontroller alltid resultatet før du lagrer.</footer>
     </section>
 
     <section id="editor" class="editor" hidden aria-labelledby="editor-title">
@@ -102,6 +104,18 @@
           </div>
           <div id="items"></div>
           <p id="no-items" class="hint">Ingen varer ennå. Legg til varer manuelt om nødvendig.</p>
+        </div>
+        <div class="card">
+          <h2>Oppsummert</h2>
+          <div class="field-grid">
+            <label class="field">Antall varer på kvitteringen
+              <input name="itemCount" inputmode="numeric" placeholder="For eksempel 12">
+            </label>
+            <label class="field">Totalsum, kr
+              <input name="total" inputmode="decimal" placeholder="For eksempel 514,39">
+            </label>
+          </div>
+          <p class="hint">Kontroller summen og antallet mot kvitteringen.</p>
         </div>
         <details class="raw-text">
           <summary>Vis gjenkjent tekst</summary>

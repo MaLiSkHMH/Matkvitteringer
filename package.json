@@ -5,6 +5,7 @@
   "description": "Lokal tekstgjenkjenning for kvitteringer",
   "dependencies": {
     "@tesseract.js-data/nor": "1.0.0",
+    "pdfjs-dist": "4.8.69",
     "tesseract.js": "5.1.1",
     "tesseract.js-core": "5.1.1"
   }

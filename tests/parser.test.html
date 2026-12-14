@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="nb">
+<head><meta charset="utf-8"><title>Test av kvitteringstolkning</title></head>
+<body>
+<pre id="result">Tester …</pre>
+<script src="../parser.js?v=6"></script>
+<script>
+"use strict";
+const assert = (condition, message) => { if (!condition) throw new Error(message); };
+try {
+  const receipt = ReceiptParser.parse([
+    "Alltid tilbud på noe godt!",
+    "Salgskvittering",
+    "SPAR ØVREBØ",
+    "14.12.26 18:11",
+    "MELK 15% 35,80",
+    "2 x kr 17,90",
+    "KJØTT 15% 150,49 |",
+    "1,010kg x kr 149,00",
+    "Sum 3 varer 186,29",
+    "BANK 186,29"
+  ].join("\n"));
+  assert(receipt.shop === "SPAR ØVREBØ", "Feil butikk");
+  assert(receipt.date === "2026-12-14" && receipt.time === "18:11", "Feil dato eller klokkeslett");
+  assert(receipt.itemCount === "3" && receipt.total === "186,29", "Feil totalsum eller antall varer");
+  assert(receipt.items.length === 2, "Sum eller bank feilaktig tolket som vare");
+  assert(receipt.items[0].name === "MELK" && receipt.items[0].quantity === "2", "Feil antall");
+  assert(receipt.items[1].quantity === "1,010" && receipt.items[1].name === "KJØTT (kg)", "Feil vekt");
+  const noisy = ReceiptParser.parse("KIWI\nMELK 15% 35,8 .\n2 x kr 17.90 rim\nSUM 35,80");
+  assert(noisy.items.length === 1 && noisy.items[0].quantity === "2" &&
+    noisy.items[0].price === "35,80", "Feil ved OCR-støy");
+  const previous = ReceiptParser.parse("KIWI\n14.12.2026 16:04\nMELK 2 x 29,90 59,80\nTOTALT 59,80");
+  assert(previous.items.length === 1 && previous.items[0].quantity === "2" &&
+    previous.items[0].price === "59,80", "Enkel varelinje feilet");
+  assert(ReceiptParser.parse("KIWI\n31.02.26").date === "", "Ugyldig dato ble godtatt");
+  const splitTotal = ReceiptParser.parse("KIWI\nMELK 29,90\n29,90\nSum 1 varer");
+  assert(splitTotal.total === "29,90" && splitTotal.itemCount === "1", "Fant ikke sum på egen linje");
+  document.querySelector("#result").textContent = "Alle tester bestått.";
+} catch (error) {
+  document.querySelector("#result").textContent = `Test feilet: ${error.message}`;
+  throw error;
+}
+</script>
+</body>
+</html>

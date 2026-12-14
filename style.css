@@ -79,6 +79,7 @@ input:focus { border-color: #82a78a; box-shadow: 0 0 0 3px #dcebdd; }
 .raw-text pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #546659; line-height: 1.5; }
 .actions { display: flex; gap: 10px; margin-top: 10px; }
 .button-secondary { background: #e9eee7; color: #58715e; }
+.file-button { margin-left: 8px; }
 .status, .error { margin: 15px 0; padding: 14px 16px; border-radius: 8px; font-size: 13px; line-height: 1.5; }
 .status { background: #e9f1e7; color: #3e6748; }
 .error { background: #faeae7; color: #8c4239; }
@@ -95,6 +96,7 @@ input:focus { border-color: #82a78a; box-shadow: 0 0 0 3px #dcebdd; }
   .art-sparkle { right: 15%; top: 20px; }
   .hero h1 { font-size: 46px; }
   .hero p { font-size: 14px; margin: 15px 0 21px; }
+  .file-button { margin: 8px 0 0; }
   .section-heading h2 { font-size: 24px; }
   .editor { margin-top: 28px; }
   .editor-heading { margin-top: 32px; }
